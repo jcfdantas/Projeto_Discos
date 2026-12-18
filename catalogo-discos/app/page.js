@@ -24,7 +24,7 @@ export default async function Home() {
   return (
     <main className="pagina">
       <header className="topo">
-        <h1>Discos do Tio</h1>
+        <h1>Pingo Discos</h1>
         {/* Se existir lista, mostra a contagem; senão, 0 */}
         <p className="contagem">{discos ? discos.length : 0} discos na estante</p>
       </header>
@@ -38,7 +38,7 @@ export default async function Home() {
 
       <footer className="rodape">
         {/* Link discreto para a area do dono */}
-        <Link href="/admin">Área do dono</Link>
+        <Link href="/admin">Área do Pingo</Link>
       </footer>
     </main>
   );
