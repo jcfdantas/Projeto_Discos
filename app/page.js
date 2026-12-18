@@ -12,6 +12,8 @@ import Link from 'next/link';
 // "force-dynamic" diz ao Next: NAO guarde esta pagina em cache.
 // Sem isso, um disco novo so apareceria depois de um novo deploy.
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const fetchCache = 'force-no-store';
 
 // "async" porque buscar dados no banco leva tempo (usamos await).
 export default async function Home() {
