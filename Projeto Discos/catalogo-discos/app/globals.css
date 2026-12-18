@@ -1,0 +1,131 @@
+/* =====================================================================
+   app/globals.css - Estilo visual do site inteiro
+   Ideia: lembrar uma loja de discos. Fundo verde-garrafa, rotulo amarelo
+   de vinil como unica cor de destaque, e o vinil "saindo" da capa.
+   ===================================================================== */
+
+/* :root define VARIAVEIS de cor. Mudou aqui, muda no site todo. */
+:root {
+  --fundo: #1c302c;       /* verde-garrafa escuro */
+  --fundo-claro: #27403b; /* cartoes e campos */
+  --texto: #f1ead8;       /* papel envelhecido */
+  --suave: #a5b9ae;       /* texto secundario */
+  --destaque: #f2b632;    /* amarelo do rotulo do vinil */
+  --perigo: #e5705a;      /* avisos e botao de apagar */
+  --linha: #3a554f;       /* bordas finas */
+}
+
+/* Reset basico: tira margens padrao e faz width incluir borda/padding. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto), system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Container central com largura maxima, para nao esticar demais no PC */
+.pagina { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+
+/* ---------- Cabecalho ---------- */
+.topo { margin-bottom: 20px; }
+.topo h1 {
+  font-family: var(--fonte-titulo), sans-serif;
+  /* clamp(minimo, ideal, maximo): o titulo cresce com a tela, dentro de limites */
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.contagem { color: var(--suave); margin-top: 8px; }
+
+/* ---------- Busca ---------- */
+.busca {
+  width: 100%; padding: 14px 16px; margin-bottom: 28px;
+  background: var(--fundo-claro); color: var(--texto);
+  border: 2px solid var(--linha); border-radius: 8px; font-size: 1rem;
+}
+/* Foco visivel: importante para quem navega pelo teclado */
+.busca:focus, input:focus, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--destaque); outline-offset: 2px;
+}
+
+/* ---------- Grade de discos ---------- */
+/* auto-fill + minmax: quantas colunas couberem, cada uma com >= 150px.
+   No celular ficam 2 colunas, no PC 5 ou 6, sem escrever media query. */
+.grade {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 28px 20px;
+}
+
+/* Moldura quadrada da capa. "position: relative" permite posicionar o
+   vinil em relacao a ela. */
+.capa-wrap { position: relative; aspect-ratio: 1 / 1; }
+
+.capa {
+  position: relative; z-index: 2;   /* fica NA FRENTE do vinil */
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  border-radius: 3px; background: var(--fundo-claro);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* O vinil: um circulo preto com rotulo amarelo, atras da capa.
+   radial-gradient desenha o rotulo central e o disco preto. */
+.vinil {
+  position: absolute; z-index: 1;
+  top: 4%; left: 4%; width: 92%; height: 92%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--fundo) 0 4%, var(--destaque) 4% 22%, #111 22% 100%);
+  /* transition: anima a saida do vinil quando passa o mouse */
+  transition: transform 0.35s ease;
+}
+/* Ao passar o mouse (ou focar), o vinil desliza para a direita. */
+.disco:hover .vinil,
+.disco:focus-within .vinil { transform: translateX(22%); }
+
+/* Em telas de toque não existe hover: deixa o vinil já aparecendo um pouco */
+@media (hover: none) {
+  .vinil { transform: translateX(14%); }
+}
+
+.disco-album { font-weight: 700; margin-top: 10px; line-height: 1.25; }
+.disco-banda { color: var(--suave); font-size: 0.9rem; }
+
+.vazio { color: var(--suave); padding: 32px 0; max-width: 46ch; }
+.erro { color: var(--perigo); margin-bottom: 16px; }
+
+.rodape { margin-top: 56px; }
+.rodape a { color: var(--suave); font-size: 0.9rem; }
+
+/* ---------- Area do dono (/admin) ---------- */
+.painel {
+  background: var(--fundo-claro); border: 2px solid var(--linha);
+  border-radius: 10px; padding: 20px; margin-bottom: 32px; max-width: 520px;
+}
+.painel h2 { font-family: var(--fonte-titulo), sans-serif; font-size: 1.4rem; margin-bottom: 14px; }
+
+label { display: block; font-weight: 600; margin: 12px 0 6px; }
+input[type='email'], input[type='password'], input[type='text'] {
+  width: 100%; padding: 12px; font-size: 1rem;
+  background: var(--fundo); color: var(--texto);
+  border: 2px solid var(--linha); border-radius: 6px;
+}
+input[type='file'] { width: 100%; padding: 12px 0; color: var(--suave); }
+
+/* Botao principal (amarelo) e secundario (contorno) */
+.botao {
+  display: inline-block; margin-top: 16px; padding: 12px 20px;
+  background: var(--destaque); color: #1c1c1c;
+  border: none; border-radius: 6px; font-size: 1rem; font-weight: 700; cursor: pointer;
+}
+.botao:disabled { opacity: 0.5; cursor: wait; }
+.botao.secundario { background: transparent; color: var(--texto); border: 2px solid var(--linha); margin-left: 8px; }
+.botao.perigo { background: transparent; color: var(--perigo); border: 2px solid var(--perigo); margin: 8px 0 0; padding: 6px 12px; font-size: 0.9rem; }
+
+.previa { width: 100%; max-width: 260px; border-radius: 4px; margin-top: 12px; display: block; }
+.aviso { color: var(--destaque); margin-top: 12px; }
+.topo-admin { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.link-voltar { color: var(--suave); }
