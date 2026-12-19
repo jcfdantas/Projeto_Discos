@@ -7,7 +7,7 @@ const comparar = (a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' });
 
 export default function Catalogo({ discos }) {
   const [busca, setBusca] = useState('');
-  const [ordem, setOrdem] = useState('Artista');
+  const [ordem, setOrdem] = useState('banda');
 
   const termo = busca.toLowerCase().trim();
   const filtrados = discos.filter(
@@ -30,7 +30,7 @@ export default function Catalogo({ discos }) {
         <input
           className="busca"
           type="search"
-          placeholder="Buscar banda ou álbum"
+          placeholder="Buscar artista ou álbum"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
         />
@@ -40,7 +40,7 @@ export default function Catalogo({ discos }) {
           onChange={(e) => setOrdem(e.target.value)}
           aria-label="Ordenar discos"
         >
-          <option value="banda">Banda (A a Z)</option>
+          <option value="banda">Artista (A a Z)</option>
           <option value="album">Álbum (A a Z)</option>
           <option value="recentes">Adicionados por último</option>
           <option value="antigos">Adicionados primeiro</option>
