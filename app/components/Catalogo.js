@@ -7,7 +7,7 @@ const comparar = (a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' });
 
 export default function Catalogo({ discos }) {
   const [busca, setBusca] = useState('');
-  const [ordem, setOrdem] = useState('banda');
+  const [ordem, setOrdem] = useState('Artista');
 
   const termo = busca.toLowerCase().trim();
   const filtrados = discos.filter(
