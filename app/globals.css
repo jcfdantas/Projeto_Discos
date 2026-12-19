@@ -83,7 +83,11 @@ body {
   height: auto;
   aspect-ratio: 1 / 1;
 }
-
+/* Nome do álbum e da banda sempre em maiúsculas (catálogo e admin) */
+.disco-album,
+.disco-banda {
+  text-transform: uppercase;
+}
 /* Botão Apagar ocupando a largura do card */
 .disco .botao.perigo {
   width: 100%;
