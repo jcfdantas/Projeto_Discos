@@ -29,7 +29,7 @@ body {
 .pagina { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
 
 /* ---------- Cabecalho ---------- */
-.topo { margin-bottom: 20px; }
+.topo { margin-bottom: 20px; text-align: center; }
 .topo h1 {
   font-family: var(--fonte-titulo), sans-serif;
   /* clamp(minimo, ideal, maximo): o titulo cresce com a tela, dentro de limites */
@@ -40,8 +40,16 @@ body {
 .contagem { color: var(--suave); margin-top: 8px; }
 
 /* ---------- Busca ---------- */
+.controles { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+
 .busca {
-  width: 100%; padding: 14px 16px; margin-bottom: 28px;
+  flex: 1 1 240px; padding: 14px 16px;
+  background: var(--fundo-claro); color: var(--texto);
+  border: 2px solid var(--linha); border-radius: 8px; font-size: 1rem;
+}
+
+.ordenar {
+  flex: 0 1 220px; padding: 14px 16px;
   background: var(--fundo-claro); color: var(--texto);
   border: 2px solid var(--linha); border-radius: 8px; font-size: 1rem;
 }
@@ -70,7 +78,16 @@ body {
   border-radius: 3px; background: var(--fundo-claro);
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
 }
+/* No /admin a capa fica direto dentro do card: força o formato quadrado */
+.disco > .capa {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
 
+/* Botão Apagar ocupando a largura do card */
+.disco .botao.perigo {
+  width: 100%;
+}
 /* O vinil: um circulo preto com rotulo amarelo, atras da capa.
    radial-gradient desenha o rotulo central e o disco preto. */
 .vinil {
@@ -97,9 +114,24 @@ body {
 .vazio { color: var(--suave); padding: 32px 0; max-width: 46ch; }
 .erro { color: var(--perigo); margin-bottom: 16px; }
 
-.rodape { margin-top: 56px; }
-.rodape a { color: var(--suave); font-size: 0.9rem; }
+/* Rodapé com espaço vazio embaixo, para a barra do navegador do celular não cobrir o link */
+.rodape {
+  margin-top: 56px;
+  text-align: center;
+  padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+}
 
+.rodape .link-dono {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 2px solid var(--destaque);
+  border-radius: 8px;
+  color: var(--destaque);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.rodape .link-dono:hover { background: var(--destaque); color: #1c1c1c; }
 /* ---------- Area do dono (/admin) ---------- */
 .painel {
   background: var(--fundo-claro); border: 2px solid var(--linha);
